@@ -1,12 +1,13 @@
 # Kitzo
 
-**Kit de diagnóstico e manutenção do Windows que roda direto do pendrive.**
-Pluga, dá dois cliques e um painel moderno abre no navegador para checar, reparar,
-limpar e documentar o computador. Nada é instalado na máquina.
+**Kit de diagnóstico, manutenção e personalização para Windows e Linux que roda direto do pendrive.**
+Um painel abre no navegador para checar, limpar, personalizar e, no Windows, reparar e documentar o computador.
+O Kitzo não se instala na máquina: usa o que o sistema já tem.
 
 ![Tela inicial com a nota de saúde do PC](docs/img/01-inicio.png)
 
-> Todas as imagens deste documento usam **dados fictícios** de demonstração.
+> As imagens deste documento mostram a versão **Windows** com **dados fictícios** de demonstração.
+> A aparência atual pode ter pequenas diferenças.
 
 ---
 
@@ -14,9 +15,12 @@ limpar e documentar o computador. Nada é instalado na máquina.
 
 - [Para que serve](#para-que-serve)
 - [Destaques](#destaques)
+- [Windows ou Linux](#windows-ou-linux)
 - [Como usar](#como-usar)
-- [Versão para Linux](#versão-para-linux)
-- [Funcionalidades](#funcionalidades)
+  - [No Windows](#no-windows)
+  - [No Linux](#no-linux)
+  - [Escolha do sistema](#escolha-do-sistema)
+- [Funcionalidades no Windows](#funcionalidades-no-windows)
   - [Início: nota de saúde](#início-nota-de-saúde)
   - [Diagnóstico](#diagnóstico)
   - [Reparo](#reparo)
@@ -27,7 +31,8 @@ limpar e documentar o computador. Nada é instalado na máquina.
   - [Personalizar](#personalizar)
   - [Histórico por máquina](#histórico-por-máquina)
   - [Relatório](#relatório)
-  - [Celular e telas pequenas](#celular-e-telas-pequenas)
+- [Funcionalidades no Linux](#funcionalidades-no-linux)
+- [Aparência do painel](#aparência-do-painel)
 - [Funcionamento em segundo plano](#funcionamento-em-segundo-plano)
 - [Proteções](#proteções)
 - [Registros gerados](#registros-gerados)
@@ -43,62 +48,81 @@ limpar e documentar o computador. Nada é instalado na máquina.
 Para o **técnico de TI** que atende vários computadores e quer, em poucos minutos:
 
 - saber **como o PC está** (nota de 0 a 100 com o motivo de cada desconto);
-- encontrar a causa de lentidão, travamentos e falhas (discos, memória, inicialização, erros do sistema);
-- **corrigir** o Windows (SFC, DISM, CHKDSK) e **liberar espaço** com segurança;
-- atualizar e instalar programas, testar a rede e conferir a proteção do PC;
-- **saber se aquele PC já foi atendido**, o que já foi feito nele e em que situação está (revisado, locado, com defeito…);
-- entregar um **relatório** pronto para o cliente ou para o chamado.
+- encontrar a causa de lentidão e falhas (discos, memória, inicialização, erros do sistema);
+- **liberar espaço** com segurança e testar a rede;
+- conferir a proteção do PC e **personalizar** o sistema do usuário;
+- no Windows: **corrigir** o sistema (SFC, DISM, CHKDSK), atualizar programas, **saber se aquele PC já foi atendido**
+  e entregar um **relatório** para o cliente ou para o chamado.
 
 ## Destaques
 
 | | |
 |---|---|
-| 🔌 **Portátil** | Roda de qualquer letra de unidade; usa só o PowerShell 5.1 que já vem no Windows 10/11 |
-| 🖥️ **Painel moderno** | Tema escuro/claro, cor de destaque, menu lateral recolhível, responsivo, em português do Brasil |
-| 🎨 **Personalizável** | Visual do painel ajustável e ajustes do Windows (tema, barra de tarefas, Explorador) em uma tela |
-| ⏱️ **Saída ao vivo** | Comandos demorados mostram o console, a barra de progresso e o cronômetro em tempo real |
-| 🗂️ **Histórico por máquina** | Reconhece o PC pelo hardware e lembra tudo o que já foi feito nele |
-| 👻 **Segundo plano** | Sem janela preta; fecha sozinho quando o navegador é fechado (mas nunca no meio de um reparo) |
-| 🔒 **Seguro** | Só aceita conexões do próprio PC, exige token, lista fixa de ações e confirmação para tudo que altera o sistema |
-| 📄 **Relatórios** | HTML para o cliente (imprimível em PDF) e TXT para chamados |
+| 🔌 **Portátil** | Roda da própria pasta: PowerShell 5.1 no Windows, Python 3 no Linux |
+| 🪟🐧 **Windows e Linux** | O mesmo painel, com as funções de cada sistema |
+| 🖥️ **Painel ajustável** | Tema escuro/claro, cor de destaque, menu recolhível, responsivo, em português do Brasil |
+| 🎨 **Personalização** | Tema, barra de tarefas e Explorador (Windows) ou ajustes do GNOME (Linux) em uma tela |
+| ⏱️ **Saída ao vivo** | No Windows, comandos demorados mostram console, progresso e cronômetro |
+| 🗂️ **Histórico por máquina** | No Windows, reconhece o PC pelo hardware e lembra o que já foi feito nele |
+| 👻 **Encerra sozinho** | O servidor fecha quando o navegador é fechado |
+| 🔒 **Seguro** | Só aceita conexões do próprio PC, exige token, lista fixa de ações e confirmação para alterar o sistema |
+
+## Windows ou Linux
+
+| Página | Windows | Linux |
+|---|:---:|:---:|
+| Início | ✅ | ✅ |
+| Diagnóstico | ✅ completo (SMART, eventos) | ✅ básico |
+| Reparo | ✅ | — |
+| Limpeza | ✅ | ✅ arquivos do usuário |
+| Programas | ✅ | — |
+| Rede | ✅ | ✅ consulta e teste |
+| Segurança | ✅ com ações | ✅ somente leitura |
+| Personalizar | ✅ | ✅ GNOME |
+| Relatório | ✅ | — |
+| Histórico | ✅ | registro simples da última execução |
 
 ## Como usar
 
-1. Copie a pasta `Ferramenta` para o pendrive.
-2. No PC, dê dois cliques em **`Iniciar.bat`** e aceite o aviso de administrador do Windows.
-3. O painel abre no navegador. Ao terminar, **feche o navegador**: a ferramenta se encerra sozinha.
+Copie a **pasta inteira** da ferramenta para o pendrive ou para o computador.
 
-> Fechou a aba sem querer? Rode o `Iniciar.bat` de novo: ele só reabre o painel, sem perder o que está em andamento.
+### No Windows
 
----
+1. Dê dois cliques em **`Iniciar.bat`**.
+2. A janela mostra o nome **KITZO** em azul escuro, ajustado ao tamanho da tela, com um brilho passando
+   (qualquer tecla pula).
+3. Aceite o aviso de administrador. O servidor roda oculto e o painel abre no navegador.
+4. Ao terminar, **feche o navegador**: a ferramenta se encerra sozinha.
 
-## Versão para Linux
+> Fechou a aba sem querer? Rode o `Iniciar.bat` de novo: ele reabre o painel, sem perder o que está em andamento.
+
+### No Linux
 
 ```bash
 ./iniciar.sh
 ```
 
-O terminal mostra a abertura animada (**KITZO** girando em 3D; qualquer tecla pula), o servidor sobe e o navegador abre.
-Antes de entrar, o painel pergunta **Windows ou Linux?**. Só abre a opção do sistema em que o servidor está rodando.
+Se o pendrive for FAT/exFAT e não permitir executar o arquivo, use `bash iniciar.sh`.
 
-**Requisitos:** Python 3.9 ou mais novo. O Node.js é opcional e serve só para a animação no Linux. No Windows, o `Iniciar.bat`
-mostra o nome **KITZO** em azul escuro, ajustado ao tamanho da janela, com um brilho passando.
+1. O terminal mostra **KITZO** girando em 3D, em azul escuro (precisa do Node.js; qualquer tecla pula, `Ctrl+C` cancela).
+2. O servidor sobe e o navegador abre. Se não abrir, copie o endereço completo mostrado no terminal, com o `?t=...`.
+3. O terminal **fica aberto** enquanto o painel está em uso. Para encerrar: feche o navegador, use o botão
+   **Encerrar servidor** ou pressione `Ctrl+C`.
 
-**Rode sem `sudo`.** A versão Linux trabalha com as permissões do seu usuário.
+**Rode sem `sudo`.** A versão Linux trabalha com as permissões do seu usuário. Com `sudo`, o navegador não é aberto
+automaticamente e a personalização fica indisponível.
 
-| Página | No Linux |
-|---|---|
-| Início | nota de saúde, processador, memória, disco, distribuição, serviços com falha, reinício pendente |
-| Diagnóstico | discos, processos, programas da sessão, erros do journal |
-| Limpeza | miniaturas, lixeira, cache do pip, temporários antigos do usuário |
-| Rede | adaptadores, gateway, DNS e teste de internet |
-| Segurança | firewall, Secure Boot, criptografia, AppArmor/SELinux, SSH, atualizações (somente leitura) |
-| Personalizar | visual do painel e ajustes do GNOME |
+Para ver só a animação: `node animacao.js`.
 
-Reparo, Programas, Relatório e o Histórico completo por máquina ainda são **exclusivos do Windows**.
-O firewall é detectado pelos serviços `ufw`, `firewalld` e `nftables`.
+### Escolha do sistema
 
-## Funcionalidades
+Antes de entrar, o painel pergunta **Windows ou Linux?**, com o ícone de cada um e a indicação do sistema detectado.
+Só é possível entrar no sistema em que o servidor está rodando; ao escolher o outro, a tela explica como abrir a
+ferramenta nele. A pergunta não se repete ao recarregar a página, só em uma nova aba.
+
+---
+
+## Funcionalidades no Windows
 
 ### Início: nota de saúde
 
@@ -125,7 +149,7 @@ progresso e o tempo decorrido. Ao lado de cada botão aparece **quando o comando
 
 ![Tela Reparo com SFC concluído e DISM em execução](docs/img/03-reparo.png)
 
-Toda ação que altera o sistema pede confirmação. Se o comando **já foi executado neste PC**, a confirmação avisa quando e com qual resultado:
+Ações que alteram o sistema pedem confirmação. Se o comando **já foi executado neste PC**, a confirmação avisa quando e com qual resultado:
 
 ![Confirmação avisando que o comando já foi executado](docs/img/04-confirmacao.png)
 
@@ -161,28 +185,28 @@ Ações: **varredura rápida**, **atualizar definições de vírus** e **procura
 
 ### Personalizar
 
-Duas áreas na mesma tela:
+Além da [aparência do painel](#aparência-do-painel), altera o Windows **do usuário atual**. Os ajustes podem ser
+desfeitos na mesma tela, e há um campo para filtrá-los.
 
-**Aparência deste painel** (salva só no navegador, não altera o Windows)
-- tema **escuro, claro ou automático** (há também um botão de lua/sol no topo);
-- **cor de destaque** (9 cores prontas ou qualquer cor) e **perfis prontos**: Padrão Kitzo, Oceano, Floresta, Pôr do sol, Violeta neon e Claro limpo;
-- fundo liso ou em gradiente, densidade compacta, tamanho do texto, arredondamento dos cantos, animações ligadas/desligadas e **menu lateral recolhido** (só ícones).
+| Grupo | Ajustes |
+|---|---|
+| **Aparência** | modo escuro nos aplicativos e no sistema, transparência, cor de destaque nas barras de título |
+| **Barra de tarefas** | alinhamento (centro/esquerda), caixa de pesquisa, botões Visão de Tarefas, Widgets e Chat |
+| **Explorador de Arquivos** | extensões, arquivos ocultos e protegidos, pasta de abertura, espaçamento compacto, barra de status, menu de clique direito clássico |
+| **Área de trabalho** | ícones de Este Computador, pasta do usuário, Rede e Lixeira |
 
-**Personalização do Windows** (só o usuário atual, todos os ajustes reversíveis na mesma tela)
-- **Aparência:** modo escuro nos aplicativos e no sistema, transparência, cor de destaque nas barras de título;
-- **Barra de tarefas:** alinhamento (centro/esquerda), caixa de pesquisa, botões Visão de Tarefas, Widgets e Chat;
-- **Explorador de Arquivos:** extensões, arquivos ocultos e protegidos, pasta de abertura, espaçamento compacto, barra de status e menu de clique direito clássico (Windows 11);
-- **Área de trabalho:** ícones de Este Computador, pasta do usuário, Rede e Lixeira.
-
-Alguns ajustes pedem **reiniciar o Explorador de Arquivos**; a tela oferece o botão. Ajustes de Windows 11 não têm efeito no Windows 10,
-e o Windows pode bloquear alguns (ex.: Widgets) em certas versões. Cada mudança é conferida depois de aplicada e entra no histórico da máquina.
+- A confirmação aparece uma vez por visita à página.
+- Quando um ajuste precisa **reiniciar o Explorador de Arquivos**, a tela oferece o botão.
+- Ajustes marcados como "Windows 11" não têm efeito no Windows 10.
+- O Windows pode bloquear alguns ajustes (ex.: Widgets) em certas versões; o painel mostra o erro.
+- Cada mudança é conferida depois de aplicada e entra no histórico da máquina.
 
 ### Histórico por máquina
 
 Responde "**este PC já passou por aqui? O que já foi feito nele? Em que situação está?**"
 
 - Cada PC é reconhecido pelo **hardware** (UUID da placa-mãe + número de série), não pelo nome. Se for renomeado, o histórico continua.
-- Tudo é registrado automaticamente: sessões, início e resultado de cada comando, ações rápidas e relatórios, com data e técnico.
+- São registrados automaticamente: sessões, início e resultado de cada comando, ações rápidas e relatórios, com data e técnico.
 - **Situação da máquina:** *Em revisão, Revisada, Locada, Disponível* ou *Com defeito*, com observação livre.
 - Lista de **todas as máquinas atendidas com o pendrive** e planilha geral (CSV) para abrir no Excel.
 
@@ -200,9 +224,69 @@ Exemplo do relatório HTML gerado:
 
 ![Exemplo de relatório HTML](docs/img/13-relatorio-exemplo.png)
 
-### Celular e telas pequenas
+---
 
-O painel se adapta a telas pequenas, com menu recolhível.
+## Funcionalidades no Linux
+
+### Início
+
+Nota de saúde (disco cheio, memória alta, serviços com falha, reinício pendente), processador, memória, disco
+principal, distribuição, kernel, ambiente gráfico e tempo ligado.
+
+### Diagnóstico
+
+Discos montados e uso, programas que mais consomem memória, programas que iniciam com a sessão e erros do journal
+desde a última inicialização (conforme a permissão do seu usuário).
+
+### Limpeza
+
+Analisa primeiro e apaga só o que for selecionado e confirmado. Considera apenas **arquivos do seu usuário**.
+
+| Categoria | O que apaga |
+|---|---|
+| Miniaturas | `~/.cache/thumbnails` |
+| Lixeira | `~/.local/share/Trash` |
+| Cache do pip | `~/.cache/pip` |
+| Temporários antigos | seus arquivos em `/tmp` sem uso há mais de 7 dias |
+
+> ⚠️ Categorias com conteúdo já vêm **marcadas**, inclusive a **Lixeira**. Confira antes de confirmar: não há como desfazer.
+
+### Rede
+
+Adaptadores (estado, endereços, MAC), gateway, DNS e **teste de internet em etapas** (roteador, internet, DNS e web).
+
+### Segurança
+
+Somente leitura: firewall (serviços `ufw`, `firewalld` ou `nftables`), Secure Boot (precisa do `mokutil`),
+criptografia de disco, AppArmor/SELinux, servidor SSH e atualizações pendentes em sistemas com `apt`
+(baseado no último `apt update`).
+
+### Personalizar
+
+Em ambientes baseados no **GNOME** (GNOME, Unity, Budgie). Itens que não existem no sistema não aparecem.
+
+| Grupo | Ajustes |
+|---|---|
+| **Aparência** | modo escuro, animações, tamanho do texto, luz noturna |
+| **Barra superior** | segundos e dia da semana no relógio, porcentagem da bateria |
+| **Janelas** | botões da barra de título, canto ativo |
+| **Arquivos** | arquivos ocultos nas janelas de abrir e salvar |
+| **Mouse e touchpad** | tocar para clicar, rolagem natural |
+
+---
+
+## Aparência do painel
+
+Disponível nos dois sistemas, na página **Personalizar**. Fica salva só no navegador e não altera o computador.
+
+- tema **escuro, claro ou automático** (há também um botão de lua/sol no topo);
+- **cor de destaque** (9 cores prontas ou qualquer cor);
+- **perfis prontos:** Padrão Kitzo, Oceano, Floresta, Pôr do sol, Violeta neon e Claro limpo;
+- fundo liso ou em gradiente, densidade, tamanho do texto e arredondamento dos cantos;
+- animações ligadas ou desligadas;
+- **menu lateral recolhido** (só ícones), também pelo botão no topo.
+
+O painel também se adapta a telas pequenas:
 
 | Tela inicial | Menu aberto |
 |---|---|
@@ -212,31 +296,36 @@ O painel se adapta a telas pequenas, com menu recolhível.
 
 ## Funcionamento em segundo plano
 
-O servidor roda **oculto**: não há janela para manter aberta. Enquanto o painel está aberto, ele envia um sinal
-a cada 8 segundos, e o servidor decide sozinho quando encerrar:
+Enquanto o painel está aberto, ele envia um sinal a cada 8 segundos, e o servidor decide quando encerrar:
 
 | Situação | Comportamento |
 |---|---|
 | Aba do painel fechada | Encerra após 20 s (um F5 não derruba nada) |
 | Navegador fechado ou travado | Encerra após 90 s sem sinal |
 | Painel nunca aberto | Encerra após 5 min |
-| **Comando em andamento** (SFC, DISM, limpeza…) | **Espera terminar**, registra o resultado e só então encerra |
-| `Iniciar.bat` executado de novo | Reabre o painel na ferramenta que já está aberta |
+| **Ação em andamento** (SFC, DISM, limpeza…) | **Espera terminar** e só então encerra |
 
-Para diagnosticar problemas, use o **`Iniciar-Console.bat`**, que abre o mesmo servidor com a janela visível.
+| | Windows | Linux |
+|---|---|---|
+| Janela do servidor | Oculta | O terminal permanece aberto |
+| Abrir de novo | Reabre o painel já em execução | Inicia outro servidor, na próxima porta livre |
+| Porta | 8080 | A primeira livre entre 8080 e 8089 |
+
+No Windows, para diagnosticar problemas use o **`Iniciar-Console.bat`**, que mostra a janela do servidor.
 
 ## Proteções
 
-- Servidor acessível **somente pelo próprio PC** (`localhost:8080`); conexões da rede são recusadas.
-- **Token aleatório** novo a cada execução, exigido em toda chamada; outros sites abertos no navegador não conseguem usar o painel.
-- O navegador **nunca envia comandos**: só pede ações de uma **lista fixa**, e cada parâmetro é validado.
-- **Confirmação obrigatória** para tudo que altera o sistema (verificada também no servidor).
-- A limpeza nunca segue atalhos de pasta (junções/links), nunca apaga a própria ferramenta e mantém arquivos em uso.
-- Todas as ações ficam registradas.
+- Servidor acessível **somente pelo próprio PC**; conexões da rede são recusadas.
+- **Token aleatório** novo a cada execução, exigido em toda chamada à API; outros sites abertos no navegador não conseguem usar o painel.
+- O navegador **nunca envia comandos**: só pede ações de uma **lista fixa**, e os parâmetros são validados.
+- **Confirmação** para o que altera o sistema, verificada também no servidor.
+- A limpeza não segue atalhos ou links de pasta. Arquivos que não podem ser apagados são mantidos.
+- No Windows, a limpeza nunca apaga a própria ferramenta.
+- Ações que alteram o sistema ficam registradas.
 
 ## Registros gerados
 
-Tudo fica na pasta `logs` do pendrive:
+### Windows (pasta `logs` do pendrive)
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -246,27 +335,40 @@ Tudo fica na pasta `logs` do pendrive:
 | `tarefas\` | Saída completa de cada comando (guardada por 15 dias) |
 | `relatorio_<PC>_<data>.html` / `.txt` | Relatórios gerados |
 
-> Se o pendrive estiver protegido contra gravação, os registros vão para a pasta temporária do Windows e o painel avisa.
+Se o pendrive estiver protegido contra gravação, os registros vão para a pasta temporária do Windows e o painel avisa.
+
+### Linux (pasta `logs`)
+
+| Arquivo | Conteúdo |
+|---|---|
+| `linux_<PC>.json` | Data e resultado da última execução de cada ação que altera o sistema |
+| `linux_<data>.log` | Início do servidor, ações executadas e erros |
+
+Se a pasta não puder ser gravada, os registros vão para `~/.local/state/kitzo`.
+
+> Os registros e relatórios contêm dados dos computadores atendidos. A pasta `logs` fica fora do Git (`.gitignore`).
 
 ## Requisitos
 
-- Windows 10 ou 11 (o PowerShell 5.1 já vem instalado);
-- Permissão de administrador no PC;
-- Um navegador (Edge, Chrome, Firefox…);
-- Internet só para o que naturalmente precisa dela: DISM RestoreHealth, winget, definições de vírus e Windows Update.
+| Windows | Linux |
+|---|---|
+| Windows 10 ou 11 (PowerShell 5.1 já incluído) | Python 3.9 ou mais novo |
+| Permissão de administrador | Usuário comum (sem `sudo`) |
+| Navegador (Edge, Chrome, Firefox…) | Navegador |
+| winget, para a página Programas | Node.js, opcional, só para a animação |
+| | GNOME, para a personalização do sistema |
+
+Internet só para o que precisa dela: DISM RestoreHealth, winget, definições de vírus, Windows Update e teste de rede.
 
 ## Estrutura do projeto
 
 ```
 Ferramenta/
-├─ Iniciar.bat              inicia a ferramenta (pede administrador, roda oculta)
-├─ Iniciar-Console.bat      mesma coisa, com a janela visível (diagnóstico)
-├─ servidor.ps1             núcleo: servidor local, segurança, tarefas, histórico
-├─ iniciar.sh               inicia a versão Linux
-├─ linux/servidor.py        servidor e funções do Linux
-├─ animacao.js              abertura animada do terminal (Linux)
-├─ abertura.ps1             abertura do Windows (nome KITZO com brilho)
-├─ modulos/                 uma área por arquivo
+├─ Iniciar.bat              Windows: inicia (pede administrador, roda oculto)
+├─ Iniciar-Console.bat      Windows: mesma coisa, com a janela visível
+├─ abertura.ps1             Windows: nome KITZO com brilho na abertura
+├─ servidor.ps1             Windows: núcleo (servidor, segurança, tarefas, histórico)
+├─ modulos/                 Windows: uma área por arquivo
 │   ├─ info.ps1             Início e nota de saúde
 │   ├─ diagnostico.ps1      discos, memória, inicialização, eventos
 │   ├─ reparo.ps1           SFC, DISM, CHKDSK
@@ -274,18 +376,34 @@ Ferramenta/
 │   ├─ programas.ps1        winget
 │   ├─ rede.ps1             rede
 │   ├─ seguranca.ps1        segurança
-│   ├─ personalizacao.ps1   personalização do Windows (tema, barra de tarefas, Explorador)
+│   ├─ personalizacao.ps1   ajustes do Windows
 │   ├─ relatorio.ps1        relatórios
 │   ├─ historico.ps1        histórico por máquina
 │   └─ tarefas/             scripts que rodam em processo separado
-├─ web/                     painel (HTML, CSS e JavaScript puros, sem internet; tema.js aplica o visual salvo)
+├─ iniciar.sh               Linux: inicia
+├─ animacao.js              Linux: KITZO em 3D no terminal
+├─ linux/
+│   └─ servidor.py          Linux: servidor e todas as funções
+├─ web/                     painel (HTML, CSS e JavaScript puros)
+│   ├─ index.html           estrutura da página
+│   ├─ estilo.css           temas e layout
+│   ├─ app.js               painel e páginas do Windows
+│   ├─ linux.js             páginas do Linux
+│   ├─ escolha.js           tela "Windows ou Linux?"
+│   ├─ tema.js              aplica a aparência salva
+│   └─ pulso.js             sinal de "painel aberto"
 ├─ docs/img/                imagens deste README
-└─ logs/                    registros (criado automaticamente)
+└─ logs/                    registros
 ```
 
 ## Para desenvolvedores
 
-Todo arquivo `.ps1` em `modulos\` é carregado automaticamente. Uma nova função é registrada assim:
+Os dois servidores usam o mesmo protocolo: `POST /api/acao/<modulo.acao>`, cabeçalho `X-Token` e corpo
+`{ "params": {…}, "confirmado": true|false }`.
+
+### Nova ação no Windows
+
+Todo arquivo `.ps1` em `modulos\` é carregado automaticamente:
 
 ```powershell
 # modulos\exemplo.ps1
@@ -296,23 +414,67 @@ Registrar-Acao -Nome 'exemplo.reiniciar_spooler' -AlteraSistema -Descricao 'Rein
 }
 ```
 
-- `-AlteraSistema` exige confirmação na tela e registra a ação no histórico da máquina.
+- `-AlteraSistema` exige confirmação e registra a ação no histórico da máquina.
 - Comandos demorados usam `Iniciar-Tarefa`: saída ao vivo, progresso e histórico automáticos.
 - Entradas do navegador são validadas com `Ler-Parametro` (lista de valores ou expressão regular).
-- No painel (`web\app.js`), cada tela é uma função registrada em `Paginas`, com componentes prontos:
-  `bloco()`, `tabela()`, `card()`, `iniciarTarefa()`, `marcadorUltima()` e `confirmar()`.
 
-Cuidados ao editar: salve os `.ps1` em **UTF-8 com BOM** (senão os acentos quebram no PowerShell 5.1), mantenha os
-`.bat` sem acentos e não use recursos exclusivos do PowerShell 7.
+### Nova ação no Linux
+
+Em `linux/servidor.py`:
+
+```python
+@acao('exemplo.tempo_ligado', 'Tempo ligado')
+def tempo_ligado(params):
+    return {'segundos': float(ler('/proc/uptime', '0').split()[0])}
+```
+
+- `altera=True` exige confirmação e registra a execução.
+- `ValueError` vira resposta de entrada inválida (400).
+- Execute comandos com `rodar()`, com argumentos separados e sem shell.
+
+### Painel
+
+Cada tela é uma função registrada em `Paginas` (`web/app.js`), com componentes prontos: `bloco()`, `tabela()`,
+`card()`, `iniciarTarefa()`, `marcadorUltima()` e `confirmar()`. As telas do Linux ficam em `web/linux.js` e
+substituem as do Windows em `ativarModoLinux()`. A política de segurança da página não permite scripts embutidos
+no HTML.
+
+### Cuidados ao editar
+
+- Salve os `.ps1` de `modulos\` e o `servidor.ps1` em **UTF-8 com BOM** (senão os acentos quebram no PowerShell 5.1).
+- Mantenha os `.bat` e o `abertura.ps1` sem acentos.
+- Não use recursos exclusivos do PowerShell 7.
+- Finais de linha: CRLF em `.ps1` e `.bat`, LF em `.sh` (definido no `.gitattributes`).
+- Teste o Linux sem abrir o navegador com `./iniciar.sh --sem-navegador`.
 
 ## Solução de problemas
+
+### Geral
+
+| Sintoma | O que fazer |
+|---|---|
+| "Sessão expirada" ou "Servidor desconectado" | A ferramenta foi encerrada: feche a aba e abra de novo. |
+| Painel com aparência antiga | Recarregue com `Ctrl+Shift+R`. |
+
+### Windows
 
 | Sintoma | O que fazer |
 |---|---|
 | O painel não abriu | Rode o `Iniciar.bat` de novo. Se persistir, use o `Iniciar-Console.bat` e veja as mensagens. |
 | Aviso de porta 8080 em uso | Outro programa usa a porta: feche-o e tente de novo. |
-| "Sessão expirada" ou "Servidor desconectado" | A ferramenta foi encerrada: rode o `Iniciar.bat` de novo. |
+| Aparece só "KITZO" pequeno | A janela é pequena demais para o nome ampliado. |
 | Defender "Indisponível" | Há outro antivírus instalado; ele aparece listado no card. |
 | Programas sem winget | Instale ou atualize o "Instalador de Aplicativo" pela Microsoft Store. |
 | Temperatura do disco "—" | O disco ou o controlador (USB, RAID) não informa SMART ao Windows. |
 | Antivírus bloqueia os scripts | Libere a pasta da ferramenta no antivírus. |
+
+### Linux
+
+| Sintoma | O que fazer |
+|---|---|
+| `Permissão negada` ao rodar `./iniciar.sh` | Use `bash iniciar.sh`. |
+| Sem animação | Instale o Node.js (ex.: `sudo apt install nodejs`). |
+| "Nenhuma porta livre" | Feche outros servidores nas portas 8080 a 8089. |
+| O navegador não abriu | Copie o endereço mostrado no terminal. |
+| Personalização vazia | Use um ambiente baseado no GNOME e rode sem `sudo`. |
+| Outro erro | Veja `logs/linux_<data>.log` e o console do navegador (`F12`). |
