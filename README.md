@@ -15,6 +15,7 @@ limpar e documentar o computador. Nada é instalado na máquina.
 - [Para que serve](#para-que-serve)
 - [Destaques](#destaques)
 - [Como usar](#como-usar)
+- [Versão para Linux](#versão-para-linux)
 - [Funcionalidades](#funcionalidades)
   - [Início: nota de saúde](#início-nota-de-saúde)
   - [Diagnóstico](#diagnóstico)
@@ -70,6 +71,32 @@ Para o **técnico de TI** que atende vários computadores e quer, em poucos minu
 > Fechou a aba sem querer? Rode o `Iniciar.bat` de novo: ele só reabre o painel, sem perder o que está em andamento.
 
 ---
+
+## Versão para Linux
+
+```bash
+./iniciar.sh
+```
+
+O terminal mostra a abertura animada (**KITZO** girando em 3D; qualquer tecla pula), o servidor sobe e o navegador abre.
+Antes de entrar, o painel pergunta **Windows ou Linux?**. Só abre a opção do sistema em que o servidor está rodando.
+
+**Requisitos:** Python 3.9 ou mais novo. O Node.js é opcional e serve só para a animação (no Windows também: se o Node.js
+estiver instalado, o `Iniciar.bat` mostra a mesma abertura).
+
+**Rode sem `sudo`.** A versão Linux trabalha com as permissões do seu usuário.
+
+| Página | No Linux |
+|---|---|
+| Início | nota de saúde, processador, memória, disco, distribuição, serviços com falha, reinício pendente |
+| Diagnóstico | discos, processos, programas da sessão, erros do journal |
+| Limpeza | miniaturas, lixeira, cache do pip, temporários antigos do usuário |
+| Rede | adaptadores, gateway, DNS e teste de internet |
+| Segurança | firewall, Secure Boot, criptografia, AppArmor/SELinux, SSH, atualizações (somente leitura) |
+| Personalizar | visual do painel e ajustes do GNOME |
+
+Reparo, Programas, Relatório e o Histórico completo por máquina ainda são **exclusivos do Windows**.
+O firewall é detectado pelos serviços `ufw`, `firewalld` e `nftables`.
 
 ## Funcionalidades
 
@@ -235,6 +262,9 @@ Ferramenta/
 ├─ Iniciar.bat              inicia a ferramenta (pede administrador, roda oculta)
 ├─ Iniciar-Console.bat      mesma coisa, com a janela visível (diagnóstico)
 ├─ servidor.ps1             núcleo: servidor local, segurança, tarefas, histórico
+├─ iniciar.sh               inicia a versão Linux
+├─ linux/servidor.py        servidor e funções do Linux
+├─ animacao.js              abertura animada do terminal
 ├─ modulos/                 uma área por arquivo
 │   ├─ info.ps1             Início e nota de saúde
 │   ├─ diagnostico.ps1      discos, memória, inicialização, eventos

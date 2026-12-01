@@ -27,6 +27,9 @@ if not exist "%~dp0servidor.ps1" (
     exit /b 1
 )
 
+:: Abertura animada (opcional: so aparece se o Node.js estiver instalado)
+where node >nul 2>&1 && node "%~dp0animacao.js"
+
 :: Argumentos do servidor. O caminho vai por variavel de ambiente para nao
 :: quebrar com espacos ou apostrofos no nome da pasta do pendrive.
 :: (ifs de uma linha so: um ")" no caminho quebraria um bloco entre parenteses)

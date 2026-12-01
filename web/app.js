@@ -157,7 +157,7 @@ async function api(acao, params = {}, { confirmado = false, silencioso = false }
         body: JSON.stringify({ params, confirmado }),
       });
     } catch {
-      throw Object.assign(new Error('O servidor não responde. A janela do Iniciar.bat ainda está aberta?'), { status: 0 });
+      throw Object.assign(new Error('O servidor não responde. A janela do Kitzo (Iniciar.bat ou iniciar.sh) ainda está aberta?'), { status: 0 });
     }
     let json = null;
     try { json = await resposta.json(); } catch { /* resposta sem JSON */ }
@@ -1328,7 +1328,7 @@ function renderAparencia(el) {
     <h3 style="margin-top:0">Perfis prontos</h3>
     <div class="perfis">${PerfisVisuais.map((f, i) => `<button type="button" class="perfil" data-perfil="${i}"><i style="background:${f.cor}"></i><strong>${esc(f.nome)}</strong></button>`).join('')}</div>
     <h3>Ajustes</h3>
-    ${linhaPers('Tema', 'Escuro, claro ou igual ao do Windows.', segmentos('tema', [['escuro', 'Escuro'], ['claro', 'Claro'], ['auto', 'Automático']], p.tema))}
+    ${linhaPers('Tema', 'Escuro, claro ou igual ao do sistema.', segmentos('tema', [['escuro', 'Escuro'], ['claro', 'Claro'], ['auto', 'Automático']], p.tema))}
     ${linhaPers('Cor de destaque', 'Botões, links, menu e indicadores.', `<div class="cores">${
       CoresDestaque.map(([c, n]) => `<button type="button" class="cor ${c.toLowerCase() === p.destaque.toLowerCase() ? 'ativo' : ''}" data-cor="${c}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join('')
     }<input type="color" class="cor ${personalizada ? 'ativo' : ''}" id="corLivre" value="${esc(p.destaque)}" title="Outra cor" aria-label="Escolher outra cor"></div>`)}
@@ -1339,7 +1339,7 @@ function renderAparencia(el) {
     ${linhaPers('Menu lateral recolhido', 'Mostra só os ícones (mais espaço para o conteúdo).', interruptor('recolhida', p.recolhida, 'Menu recolhido'))}
     ${linhaPers('Animações', 'Desligue em PCs lentos ou se preferir menos movimento.', interruptor('animacoes', p.animacoes, 'Animações'))}
     <div class="linha-botoes"><button type="button" class="botao botao-fantasma" id="prefsReset">Restaurar visual padrão</button></div>
-    <p class="suave pequeno">Estas preferências ficam salvas apenas neste navegador e não alteram o Windows.</p>`;
+    <p class="suave pequeno">Estas preferências ficam salvas apenas neste navegador e não alteram o sistema.</p>`;
 
   const refazer = () => { renderAparencia(el); atualizarBotaoTema(); };
   el.querySelectorAll('[data-perfil]').forEach((b) => b.addEventListener('click', () => { salvarPrefs(PerfisVisuais[b.dataset.perfil].p); refazer(); }));
@@ -1368,6 +1368,7 @@ function renderAjustesWindows(d, alvo, ativa) {
   };
 
   alvo.innerHTML = `
+    ${d.aviso ? faixa(esc(d.aviso), 'atencao') : ''}
     ${d.windows11 ? '' : faixa('Este Windows é anterior ao 11: ajustes marcados como "(Windows 11)" não terão efeito.', 'info')}
     <div id="faixaExplorer"></div>
     <input type="search" class="campo busca-pers" id="buscaAjuste" placeholder="Filtrar ajustes…" aria-label="Filtrar ajustes">
@@ -1398,7 +1399,7 @@ function renderAjustesWindows(d, alvo, ativa) {
     const novo = c.type === 'checkbox' ? Number(c.checked ? c.dataset.lig : c.dataset.des) : Number(c.value);
     const desfazer = () => { if (c.type === 'checkbox') c.checked = anterior === Number(c.dataset.lig); else c.value = anterior; };
     if (!confirmouNaSessao) {
-      if (!await confirmar({ titulo: 'Alterar a personalização do Windows?', texto: 'Os ajustes afetam apenas o usuário atual deste PC e podem ser desfeitos a qualquer momento nesta mesma tela.\n\nEsta confirmação aparece uma vez por visita à página.', botao: 'Entendi, continuar', perigo: false })) { desfazer(); return; }
+      if (!await confirmar({ titulo: 'Alterar a personalização do sistema?', texto: 'Os ajustes afetam apenas o usuário atual deste PC e podem ser desfeitos a qualquer momento nesta mesma tela.\n\nEsta confirmação aparece uma vez por visita à página.', botao: 'Entendi, continuar', perigo: false })) { desfazer(); return; }
       confirmouNaSessao = true;
     }
     c.disabled = true;
@@ -1415,7 +1416,7 @@ function renderAjustesWindows(d, alvo, ativa) {
 async function paginaPersonalizar(el, ativa) {
   el.innerHTML = `
     ${bloco('Aparência deste painel', '', { id: 'persPainel' })}
-    ${bloco('Personalização do Windows', carregandoMini('Lendo ajustes do Windows…'), { id: 'persWindows' })}`;
+    ${bloco(`Personalização do ${Estado.sessao?.sistema === 'linux' ? 'Linux' : 'Windows'}`, carregandoMini('Lendo ajustes…'), { id: 'persWindows' })}`;
   renderAparencia($('#persPainel .bloco-corpo', el));
   await carregarEm($('#persWindows .bloco-corpo', el), 'personalizacao.estado', () => '', ativa, {}, (alvo, d) => renderAjustesWindows(d, alvo, ativa));
 }
@@ -1594,8 +1595,7 @@ function telaSemToken(expirado = false) {
       <p>${expirado
         ? 'O servidor foi reiniciado e gerou um novo código de acesso.'
         : 'Este painel precisa do código de acesso gerado pelo servidor.'}</p>
-      <p>Execute o <code>Iniciar.bat</code> novamente: se a ferramenta já estiver aberta,
-         o painel é reaberto com um acesso válido.</p>
+      <p>Abra o Kitzo novamente: <code>Iniciar.bat</code> no Windows ou <code>./iniciar.sh</code> no Linux.</p>
     </div></div>`;
 }
 
@@ -1604,7 +1604,7 @@ function telaDesconectado() {
     <div class="tela-cheia"><div class="vazio">
       <h2>Servidor desconectado</h2>
       <p>O Kitzo foi encerrado neste PC (pelo botão "Encerrar" ou porque o painel ficou fechado por muito tempo).</p>
-      <p>Para continuar, execute o <code>Iniciar.bat</code> novamente.</p>
+      <p>Para continuar, execute o <code>Iniciar.bat</code> (Windows) ou o <code>./iniciar.sh</code> (Linux).</p>
     </div></div>`;
 }
 
@@ -1628,9 +1628,9 @@ function atualizarRodapeLateral() {
   const sit = m && m.situacao && m.situacao.valor ? Situacoes[m.situacao.valor] : null;
   $('#infoPc').innerHTML = `<strong>${esc(s.computador)}</strong>
     <span class="suave">${esc(s.usuario)}</span>
-    ${Historico.tecnico ? `<span class="suave">Técnico: ${esc(Historico.tecnico)}</span>` : '<a href="#historico" class="link-pequeno">Definir técnico</a>'}
+    ${s.sistema === 'linux' ? '' : Historico.tecnico ? `<span class="suave">Técnico: ${esc(Historico.tecnico)}</span>` : '<a href="#historico" class="link-pequeno">Definir técnico</a>'}
     ${sit ? `<span>${selo(sit[0], sit[1])}</span>` : ''}
-    ${s.administrador ? '' : '<span class="tag-aviso">Sem privilégios de administrador</span>'}`;
+    ${s.administrador || s.sistema === 'linux' ? '' : '<span class="tag-aviso">Sem privilégios de administrador</span>'}`;
 }
 
 /**
@@ -1700,6 +1700,11 @@ async function iniciar() {
     try { navigator.sendBeacon('/api/sinal/fechando', new Blob([Estado.token], { type: 'text/plain' })); } catch { /* ignora */ }
   });
   iniciarPulso();
+
+  const sistema = await escolherSistema(Estado.sessao?.sistema === 'linux' ? 'linux' : 'windows');
+  const nomeSistema = Sistemas[sistema].nome;
+  $('#subMarca').textContent = `manutenção do ${nomeSistema}`;
+  if (sistema === 'linux') ativarModoLinux();
 
   await atualizarHistorico();
   if (Estado.sessao) {
