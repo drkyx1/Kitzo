@@ -81,8 +81,8 @@ Para o **técnico de TI** que atende vários computadores e quer, em poucos minu
 O terminal mostra a abertura animada (**KITZO** girando em 3D; qualquer tecla pula), o servidor sobe e o navegador abre.
 Antes de entrar, o painel pergunta **Windows ou Linux?**. Só abre a opção do sistema em que o servidor está rodando.
 
-**Requisitos:** Python 3.9 ou mais novo. O Node.js é opcional e serve só para a animação (no Windows também: se o Node.js
-estiver instalado, o `Iniciar.bat` mostra a mesma abertura).
+**Requisitos:** Python 3.9 ou mais novo. O Node.js é opcional e serve só para a animação no Linux. No Windows, o `Iniciar.bat`
+mostra o nome **KITZO** em azul escuro, ajustado ao tamanho da janela, com um brilho passando.
 
 **Rode sem `sudo`.** A versão Linux trabalha com as permissões do seu usuário.
 
@@ -264,7 +264,8 @@ Ferramenta/
 ├─ servidor.ps1             núcleo: servidor local, segurança, tarefas, histórico
 ├─ iniciar.sh               inicia a versão Linux
 ├─ linux/servidor.py        servidor e funções do Linux
-├─ animacao.js              abertura animada do terminal
+├─ animacao.js              abertura animada do terminal (Linux)
+├─ abertura.ps1             abertura do Windows (nome KITZO com brilho)
 ├─ modulos/                 uma área por arquivo
 │   ├─ info.ps1             Início e nota de saúde
 │   ├─ diagnostico.ps1      discos, memória, inicialização, eventos
